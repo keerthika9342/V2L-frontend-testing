@@ -1,0 +1,50 @@
+{
+  "common": {
+    "save": "சேமி", "cancel": "ரத்து", "submit": "சமர்ப்பி", "back": "திரும்பு",
+    "loading": "ஏற்றுகிறது...", "noData": "தரவு இல்லை", "required": "இந்த புலம் அவசியம்",
+    "search": "தேடு", "status": "நிலை", "actions": "செயல்கள்", "reason": "காரணம்"
+  },
+  "nav": {
+    "dashboard": "டாஷ்போர்டு", "tickets": "என் டிக்கெட்கள்", "profile": "சுயவிவரம்",
+    "notifications": "அறிவிப்புகள்", "referrals": "பரிந்துரைகள்", "logout": "வெளியேறு", "work": "வேலை & நிறுவனங்கள்", "org_approvals": "நிறுவன ஒப்புதல்",
+    "games": "விளையாட்டுகள்", "game_admin": "விளையாட்டு நிர்வாகம்",
+    "esevai": "இ-சேவை", "esevai_applications": "என் இ-சேவை விண்ணப்பங்கள்"
+  },
+  "auth": {
+    "login": "உள்நுழை", "email": "மின்னஞ்சல்", "password": "கடவுச்சொல்",
+    "confirmPassword": "கடவுச்சொல் உறுதிப்படுத்தவும்", "mobile": "மொபைல் எண்",
+    "fullName": "முழு பெயர்", "loginBtn": "உள்நுழைக", "registerTitle": "பதிவை முடிக்கவும்",
+    "welcome": "V2L-க்கு வரவேற்கிறோம்", "subtitle": "உங்கள் dashboard-யை  அணுக உள்நுழையவும்",
+    "forgetpass":"கடவுச்சொல்லை மற்ற"
+  },
+  "dashboard": {
+    "title": "டாஷ்போர்டு", "myTickets": "என் டிக்கெட்கள்", "openTickets": "திறந்த டிக்கெட்கள்",
+    "resolvedTickets": "தீர்க்கப்பட்டவை", "pendingTickets": "நிலுவையில்", "myStars": "என் நட்சத்திரங்கள்",
+    "recentActivity": "சமீபத்திய செயல்பாடு"
+  },
+  "tickets": {
+    "title": "டிக்கெட்கள்", "raise": "டிக்கெட் உயர்த்து", "myTickets": "என் டிக்கெட்கள்",
+    "available": "தீர்க்க கிடைக்கும்", "service": "சேவை", "description": "விவரம்",
+    "proof": "ஆதாரம் இணை", "requestToResolve": "தீர்க்க கோரிக்கை",
+    "submitResolution": "தீர்மானம் சமர்ப்பி", "approveResolution": "அனுமதி மற்றும் மதிப்பீடு",
+    "requestExtension": "கால நீட்டிப்பு கோரு", "withdraw": "திரும்பப்பெறு",
+    "rating": "மதிப்பீடு (−5 முதல் +5 வரை)", "ratingComment": "கருத்து",
+    "slaDeadline": "SLA காலக்கெடு", "overdue": "தாமதம்",
+    "pending_leader": "தலைவர் மதிப்பாய்வு நிலுவை", "pending_member": "உறுப்பினர் காத்திருக்கிறார்",
+    "in_progress": "செயல்பாட்டில்", "pending_approval": "உங்கள் அனுமதி தேவை",
+    "resolved": "தீர்க்கப்பட்டது", "rejected": "நிராகரிக்கப்பட்டது", "withdrawn": "திரும்பப்பெறப்பட்டது"
+  },
+  "profile": {
+    "title": "என் சுயவிவரம்", "referralCode": "என் பரிந்துரை குறியீடு", "referralLink": "என் பரிந்துரை இணைப்பு",
+    "copyLink": "இணைப்பை நகலெடு", "copied": "நகலெடுக்கப்பட்டது!", "myReferrals": "என் பரிந்துரைகள்",
+    "editProfile": "சுயவிவரம் திருத்து", "stars": "மொத்த நட்சத்திரங்கள்", "ticketsRated": "மதிப்பீடு செய்த டிக்கெட்கள்"
+  },
+  "referrals": {
+    "title": "பரிந்துரை கோரிக்கைகள்", "pending": "நிலுவை", "approved": "அனுமதிக்கப்பட்டது",
+    "rejected": "நிராகரிக்கப்பட்டது", "approve": "அனுமதி", "reject": "நிராகரி", "assignRole": "பாத்திரம் ஒதுக்கு"
+  },
+  "notifications": {
+    "title": "அறிவிப்புகள்", "markRead": "படித்ததாக குறி", "markAllRead": "அனைத்தும் படித்ததாக குறி",
+    "noNotifications": "அறிவிப்புகள் இல்லை"
+  }
+}

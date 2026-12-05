@@ -1,0 +1,60 @@
+@import "tailwindcss";
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  min-width: 320px;
+  background-color: #eef4ff !important;
+  background: #eef4ff !important;
+}
+
+body {
+  background-color: #eef4ff !important;
+  background: #eef4ff !important;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.MuiDialog-paper {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+}
+
+.MuiMenu-paper {
+  max-width: calc(100vw - 24px);
+}
+
+/* Hide the Google Translate top bar */
+.skiptranslate iframe,
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+/* Prevent Google from pushing the page down */
+body {
+  top: 0px !important;
+}
+
+/* Hide the hover tooltip that Google adds over translated text */
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+#goog-gt-tt, 
+.goog-te-balloon-frame {
+  display: none !important;
+}

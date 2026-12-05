@@ -1,0 +1,1404 @@
+/* Voice2Leader Cricket — presentation-only theme.
+   Scoped to .v2l-cricket-page / .v2l-cricket-dialog so no business logic or
+   non-cricket screens are affected. */
+
+.v2l-cricket-page {
+  --cricket-navy: #0b1f3a;
+  --cricket-blue: #1167d8;
+  --cricket-cyan: #0ea5e9;
+  --cricket-ink: #10233f;
+  --cricket-muted: #667892;
+  --cricket-border: #dbe6f3;
+  --cricket-surface: #ffffff;
+  --cricket-soft: #f6f9fd;
+  --cricket-success: #16a34a;
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--cricket-ink);
+  background:
+    radial-gradient(circle at 92% -10%, rgba(14,165,233,.13), transparent 28%),
+    radial-gradient(circle at 4% 20%, rgba(17,103,216,.08), transparent 25%),
+    linear-gradient(180deg, #f8fbff 0%, #eef5ff 52%, #f8fbff 100%) !important;
+}
+
+.v2l-cricket-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(17,103,216,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,103,216,.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.v2l-cricket-page .MuiContainer-root {
+  animation: cricket-page-in .24s ease-out both;
+}
+
+.v2l-cricket-page .MuiCard-root {
+  border-radius: 18px !important;
+  border-color: var(--cricket-border) !important;
+  box-shadow: 0 10px 30px rgba(15, 40, 74, .075) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.v2l-cricket-page .MuiCard-root:hover {
+  border-color: #c9daee !important;
+  box-shadow: 0 16px 38px rgba(15, 40, 74, .11) !important;
+}
+
+.v2l-cricket-page .MuiCardContent-root {
+  padding: 22px;
+}
+
+.v2l-cricket-page .MuiButton-root {
+  min-height: 42px;
+  border-radius: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em;
+  box-shadow: none;
+  transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease;
+}
+
+.v2l-cricket-page .MuiButton-root:hover:not(.Mui-disabled) {
+  transform: translateY(-1px);
+}
+
+.v2l-cricket-page .MuiButton-containedPrimary {
+  background: linear-gradient(135deg, var(--cricket-blue), var(--cricket-cyan)) !important;
+  box-shadow: 0 8px 20px rgba(17, 103, 216, .20) !important;
+}
+
+.v2l-cricket-page .MuiButton-containedPrimary:hover {
+  box-shadow: 0 12px 26px rgba(17, 103, 216, .27) !important;
+}
+
+.v2l-cricket-page .MuiButton-outlined {
+  border-color: #c9d8ea;
+  background: rgba(255,255,255,.72);
+}
+
+.v2l-cricket-page .MuiOutlinedInput-root {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.92);
+  transition: box-shadow .15s ease, background .15s ease;
+}
+
+.v2l-cricket-page .MuiOutlinedInput-root.Mui-focused {
+  background: white;
+  box-shadow: 0 0 0 4px rgba(14,165,233,.09);
+}
+
+.v2l-cricket-page .MuiOutlinedInput-notchedOutline {
+  border-color: #cfdae8;
+}
+
+.v2l-cricket-page .MuiChip-root {
+  min-height: 28px;
+  border-radius: 999px !important;
+  font-weight: 700;
+}
+
+.v2l-cricket-page .MuiAvatar-root {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), 0 4px 12px rgba(15,40,74,.10);
+}
+
+.v2l-cricket-page .MuiAlert-root {
+  border-radius: 14px !important;
+  border: 1px solid rgba(148,163,184,.28);
+  align-items: center;
+}
+
+.v2l-cricket-page .MuiLinearProgress-root {
+  overflow: hidden;
+}
+
+.v2l-cricket-page .MuiTabs-root {
+  min-height: 52px;
+}
+
+.v2l-cricket-page .MuiTab-root {
+  min-height: 52px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-transform: none;
+  color: #65758b;
+}
+
+.v2l-cricket-page .MuiTab-root.Mui-selected {
+  color: var(--cricket-blue);
+}
+
+.v2l-cricket-page .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(90deg, var(--cricket-blue), var(--cricket-cyan));
+}
+
+.v2l-cricket-page .MuiToggleButtonGroup-root {
+  padding: 4px;
+  border: 1px solid var(--cricket-border);
+  border-radius: 13px;
+  background: white;
+}
+
+.v2l-cricket-page .MuiToggleButton-root {
+  border: 0 !important;
+  border-radius: 9px !important;
+  text-transform: none;
+  font-weight: 750;
+  color: #61738a;
+}
+
+.v2l-cricket-page .MuiToggleButton-root.Mui-selected {
+  background: #eaf4ff !important;
+  color: #0b61c9 !important;
+}
+
+.v2l-cricket-page .MuiTableContainer-root {
+  border-radius: 14px;
+  border: 1px solid var(--cricket-border);
+  overflow: hidden;
+}
+
+.v2l-cricket-page .MuiTableHead-root .MuiTableCell-root {
+  background: #f1f6fc;
+  color: #38506d;
+  font-weight: 800;
+  border-bottom-color: #dce7f2;
+}
+
+.v2l-cricket-page .MuiTableBody-root .MuiTableRow-root:hover {
+  background: #f8fbff;
+}
+
+.v2l-cricket-page .MuiDivider-root {
+  border-color: #e5edf6;
+}
+
+.v2l-cricket-page .MuiListItem-root {
+  border-radius: 12px;
+}
+
+.v2l-cricket-page .MuiIconButton-root {
+  border-radius: 10px;
+}
+
+.v2l-cricket-dialog .MuiDialog-paper {
+  border-radius: 20px !important;
+  border: 1px solid #dbe6f3;
+  box-shadow: 0 26px 70px rgba(9, 30, 58, .22) !important;
+  overflow: hidden;
+}
+
+.v2l-cricket-dialog .MuiDialogTitle-root {
+  padding: 22px 24px 14px;
+  color: #10233f;
+  font-weight: 850 !important;
+  letter-spacing: -.02em;
+}
+
+.v2l-cricket-dialog .MuiDialogContent-root {
+  padding: 14px 24px 20px;
+}
+
+.v2l-cricket-dialog .MuiDialogActions-root {
+  padding: 16px 24px 22px !important;
+  border-top: 1px solid #edf2f7;
+  background: #fbfdff;
+}
+
+.v2l-cricket-dialog .MuiButton-root {
+  min-height: 42px;
+  border-radius: 11px !important;
+  font-weight: 750 !important;
+  text-transform: none;
+}
+
+.v2l-cricket-dialog .MuiOutlinedInput-root {
+  border-radius: 12px !important;
+}
+
+@keyframes cricket-page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .v2l-cricket-page {
+    background:
+      radial-gradient(circle at 90% -5%, rgba(14,165,233,.11), transparent 30%),
+      linear-gradient(180deg, #f8fbff 0%, #f0f6ff 100%) !important;
+  }
+
+  .v2l-cricket-page .MuiCard-root {
+    border-radius: 15px !important;
+  }
+
+  .v2l-cricket-page .MuiCardContent-root {
+    padding: 17px;
+  }
+
+  .v2l-cricket-page .MuiButton-root {
+    min-height: 40px;
+  }
+
+  .v2l-cricket-page .MuiTabs-root {
+    overflow-x: auto;
+  }
+
+  .v2l-cricket-dialog .MuiDialog-paper {
+    border-radius: 18px !important;
+    margin: 14px;
+    width: calc(100% - 28px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Live Score — match-centre layout
+   Presentation only. All scoring/data behaviour stays in LiveScorePage.tsx.
+   -------------------------------------------------------------------------- */
+.v2l-cricket-page .live-score-hero {
+  overflow: hidden;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: 0 22px 48px rgba(10, 45, 91, .16) !important;
+}
+
+.v2l-cricket-page .live-score-hero:hover {
+  box-shadow: 0 22px 48px rgba(10, 45, 91, .16) !important;
+}
+
+.v2l-cricket-page .live-score-hero__inner {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 32px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(56,189,248,.25), transparent 28%),
+    linear-gradient(125deg, #071b36 0%, #0d3e78 45%, #0f75c8 100%);
+}
+
+.v2l-cricket-page .live-score-hero__inner::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -130px;
+  bottom: -210px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 68px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+
+.v2l-cricket-page .live-score-hero__sport-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #dff4ff;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+.v2l-cricket-page .live-score-live-chip {
+  position: relative;
+  padding-left: 4px;
+}
+
+.v2l-cricket-page .live-score-live-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  margin-right: 5px;
+  animation: cricket-live-pulse 1.5s ease-in-out infinite;
+}
+
+.v2l-cricket-page .live-score-hero__fixture-meta {
+  color: rgba(255,255,255,.78);
+  font-weight: 650;
+}
+
+.v2l-cricket-page .live-score-hero__eyebrow {
+  margin-bottom: 5px;
+  color: #8bdcff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-hero__matchup {
+  color: rgba(255,255,255,.9);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.v2l-cricket-page .live-score-hero__matchup span {
+  margin: 0 7px;
+  color: rgba(255,255,255,.55);
+  font-size: .76em;
+  font-weight: 700;
+}
+
+.v2l-cricket-page .live-score-hero__batting-team {
+  margin-bottom: 2px;
+  color: #d8edff;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-hero__score {
+  color: #fff;
+  font-size: clamp(46px, 6vw, 68px);
+  font-weight: 950;
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+
+.v2l-cricket-page .live-score-hero__overs {
+  padding-bottom: 6px;
+  color: #cfe9ff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.v2l-cricket-page .live-score-hero__summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+}
+
+.v2l-cricket-page .live-score-hero__summary-item {
+  min-height: 76px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(4px);
+}
+
+.v2l-cricket-page .live-score-hero__summary-item .MuiTypography-caption-root,
+.v2l-cricket-page .live-score-hero__chase-box .MuiTypography-caption-root {
+  display: block;
+  margin-bottom: 3px;
+  color: rgba(255,255,255,.58);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-hero__summary-item > .MuiTypography-root:not(.MuiTypography-caption-root) {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.v2l-cricket-page .live-score-hero__chase-box {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  color: #fff;
+  background: rgba(8,22,44,.35);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.v2l-cricket-page .live-score-panel {
+  border: 1px solid #dbe6f3 !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 8px 24px rgba(20, 57, 95, .07) !important;
+}
+
+.v2l-cricket-page .live-score-panel:hover {
+  border-color: #dbe6f3 !important;
+  box-shadow: 0 8px 24px rgba(20, 57, 95, .07) !important;
+}
+
+.v2l-cricket-page .live-score-section-kicker {
+  color: #0d71c9;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-player-card {
+  height: 100%;
+  min-height: 200px;
+  padding: 17px;
+  border: 1px solid #e1eaf4;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.v2l-cricket-page .live-score-player-card.is-striker {
+  border-color: #86d6ad;
+  background: linear-gradient(180deg, #f4fff8 0%, #fff 65%);
+  box-shadow: inset 4px 0 0 #20a55a;
+}
+
+.v2l-cricket-page .live-score-player-card.is-bowler {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #f5faff 0%, #fff 65%);
+  box-shadow: inset 4px 0 0 #2583dc;
+}
+
+.v2l-cricket-page .live-score-avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.v2l-cricket-page .live-score-striker-dot {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #16a34a;
+  font-size: 10px;
+  box-shadow: 0 3px 9px rgba(22,163,74,.28);
+}
+
+.v2l-cricket-page .live-score-player-label {
+  margin-bottom: 2px;
+  color: #71849c;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+
+.v2l-cricket-page .live-score-player-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: #10233f;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2l-cricket-page .live-score-player-main-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid #edf2f7;
+}
+
+.v2l-cricket-page .live-score-player-main-stat span:first-child {
+  color: #0b2341;
+  font-size: 28px;
+  font-weight: 950;
+  letter-spacing: -.03em;
+}
+
+.v2l-cricket-page .live-score-player-main-stat span:last-child {
+  color: #71849c;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.v2l-cricket-page .live-score-player-substats {
+  margin-top: 3px;
+  color: #6b7e96;
+}
+
+.v2l-cricket-page .live-score-player-substats .MuiTypography-root {
+  font-size: 12px;
+}
+
+.v2l-cricket-page .live-score-player-substats strong {
+  color: #1e3552;
+}
+
+.v2l-cricket-page .live-score-bowler-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #e7f0fa;
+}
+
+.v2l-cricket-page .live-score-bowler-grid > div {
+  text-align: center;
+}
+
+.v2l-cricket-page .live-score-bowler-grid .MuiTypography-caption-root {
+  display: block;
+  color: #8091a7;
+  font-size: 10px;
+}
+
+.v2l-cricket-page .live-score-bowler-grid .MuiTypography-root:not(.MuiTypography-caption-root) {
+  color: #123f70;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.v2l-cricket-page .live-score-scoring {
+  position: relative;
+  overflow: hidden;
+}
+
+.v2l-cricket-page .live-score-scoring::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #0ea5e9, #1167d8);
+}
+
+.v2l-cricket-page .live-score-context-chip {
+  color: #245175;
+  border: 1px solid #d6e5f4;
+  background: #f4f9ff;
+}
+
+.v2l-cricket-page .live-score-next-bowler {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding: 15px 16px;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  background: #fff9ef;
+}
+
+.v2l-cricket-page .live-score-action-lock {
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  color: #991b1b;
+  background: #fff6f6;
+}
+
+.v2l-cricket-page .live-score-score-group + .live-score-score-group {
+  margin-top: 18px;
+}
+
+.v2l-cricket-page .live-score-score-group__label {
+  margin-bottom: 8px;
+  color: #71849c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+
+.v2l-cricket-page .live-score-run-btn {
+  min-height: 62px !important;
+  color: #14304e !important;
+  border: 1px solid #d6e3f0 !important;
+  background: #f7faff !important;
+  font-size: 21px !important;
+  font-weight: 950 !important;
+  box-shadow: none !important;
+}
+
+.v2l-cricket-page .live-score-run-btn:hover:not(.Mui-disabled) {
+  border-color: #9fc5e9 !important;
+  background: #edf6ff !important;
+  box-shadow: 0 8px 18px rgba(17,103,216,.10) !important;
+}
+
+.v2l-cricket-page .live-score-run-btn.run-4 {
+  color: #087b3d !important;
+  border-color: #a7e4bf !important;
+  background: #effcf4 !important;
+}
+
+.v2l-cricket-page .live-score-run-btn.run-6 {
+  color: #6733bd !important;
+  border-color: #d6c2fb !important;
+  background: #f7f2ff !important;
+}
+
+.v2l-cricket-page .live-score-extra-btn {
+  min-height: 48px !important;
+  color: #1768aa !important;
+  border-color: #c9def1 !important;
+  background: #fff !important;
+}
+
+.v2l-cricket-page .live-score-wicket-btn {
+  min-height: 50px !important;
+  margin-top: 14px !important;
+  background: linear-gradient(135deg, #e43737, #bd2020) !important;
+  box-shadow: 0 8px 18px rgba(220,38,38,.16) !important;
+}
+
+.v2l-cricket-page .live-score-current-over {
+  background: linear-gradient(180deg, #fff 0%, #fbfdff 100%) !important;
+}
+
+.v2l-cricket-page .live-score-over-progress {
+  min-width: 142px;
+  padding: 9px 12px;
+  border: 1px solid #dbe7f2;
+  border-radius: 12px;
+  text-align: right;
+  background: #f6f9fd;
+}
+
+.v2l-cricket-page .live-score-over-progress .MuiTypography-caption-root {
+  display: block;
+  color: #8292a5;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .07em;
+}
+
+.v2l-cricket-page .live-score-over-progress .MuiTypography-root:not(.MuiTypography-caption-root) {
+  color: #173a62;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.v2l-cricket-page .live-score-ball-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e1eaf4;
+  border-radius: 15px;
+  background: #f7faff;
+}
+
+.v2l-cricket-page .live-score-ball {
+  min-width: 56px;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7e1ec;
+  border-radius: 14px;
+  color: #163453;
+  background: #fff;
+  box-shadow: 0 3px 9px rgba(24,55,89,.05);
+}
+
+.v2l-cricket-page .live-score-ball > .MuiTypography-root:first-child {
+  font-size: 17px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.v2l-cricket-page .live-score-ball .MuiTypography-caption-root {
+  margin-top: 4px;
+  color: #8a9aae;
+  font-size: 9px;
+}
+
+.v2l-cricket-page .live-score-ball.event-4 {
+  color: #08783b;
+  border-color: #b4e7c9;
+  background: #effbf4;
+}
+
+.v2l-cricket-page .live-score-ball.event-6 {
+  color: #6530b8;
+  border-color: #d8c5f8;
+  background: #f7f2ff;
+}
+
+.v2l-cricket-page .live-score-ball.event-wd,
+.v2l-cricket-page .live-score-ball.event-nb {
+  color: #a84a08;
+  border-color: #fed7aa;
+  background: #fff8ec;
+}
+
+.v2l-cricket-page .live-score-ball.event-b,
+.v2l-cricket-page .live-score-ball.event-lb {
+  color: #0369a1;
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+.v2l-cricket-page .live-score-ball.is-wicket {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fff3f3;
+}
+
+.v2l-cricket-page .live-score-delivery-list {
+  margin-top: 13px;
+}
+
+.v2l-cricket-page .live-score-delivery-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #eef3f8;
+}
+
+.v2l-cricket-page .live-score-delivery-row:last-child {
+  border-bottom: 0;
+}
+
+.v2l-cricket-page .live-score-delivery-number {
+  min-width: 42px;
+  color: #60758d;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.v2l-cricket-page .live-score-delivery-outcome {
+  color: #193a5f;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.v2l-cricket-page .live-score-delivery-outcome.is-wicket {
+  color: #c92626;
+}
+
+.v2l-cricket-page .live-score-history .MuiCardContent-root,
+.v2l-cricket-page .live-score-scorecard .MuiCardContent-root {
+  padding-top: 24px;
+}
+
+.v2l-cricket-page .live-score-history-row {
+  padding: 10px 12px;
+  border: 1px solid #e3ebf4;
+  border-radius: 12px;
+  background: #fff;
+  transition: background .14s ease, border-color .14s ease;
+}
+
+.v2l-cricket-page .live-score-history-row:hover {
+  border-color: #bfd8ee;
+  background: #f9fcff;
+}
+
+.v2l-cricket-page .live-score-history-row.is-wicket {
+  border-color: #f4cccc;
+  background: #fff8f8;
+}
+
+.v2l-cricket-page .live-score-status .MuiChip-root {
+  background: transparent;
+}
+
+.v2l-cricket-page .live-score-scorecard table {
+  overflow: hidden;
+  border: 1px solid #e4ebf3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.v2l-cricket-page .live-score-scorecard thead tr {
+  background: #f4f8fc;
+}
+
+.v2l-cricket-page .live-score-scorecard th {
+  color: #70839a !important;
+  font-size: 11px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-scorecard tbody tr:hover {
+  background: #f9fcff;
+}
+
+.v2l-cricket-page .live-score-admin-tools {
+  margin-bottom: 4px;
+  border: 1px dashed #c9d8e8;
+  border-radius: 16px;
+  background: rgba(255,255,255,.62);
+  overflow: hidden;
+}
+
+.v2l-cricket-page .live-score-admin-tools > summary {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.v2l-cricket-page .live-score-admin-tools > summary::-webkit-details-marker {
+  display: none;
+}
+
+.v2l-cricket-page .live-score-admin-tools__hint {
+  color: #1672bd;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.v2l-cricket-page .live-score-admin-tools[open] .live-score-admin-tools__hint {
+  font-size: 0;
+}
+
+.v2l-cricket-page .live-score-admin-tools[open] .live-score-admin-tools__hint::after {
+  content: 'Close tools';
+  font-size: 12px;
+}
+
+.v2l-cricket-page .live-score-admin-card {
+  margin: 0 10px 10px;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+}
+
+@keyframes cricket-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .48; transform: scale(.78); }
+}
+
+@media (max-width: 900px) {
+  .v2l-cricket-page .live-score-hero__inner {
+    padding: 24px;
+  }
+
+  .v2l-cricket-page .live-score-player-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .v2l-cricket-page .live-score-hero__inner {
+    padding: 20px 18px;
+  }
+
+  .v2l-cricket-page .live-score-hero__summary-item {
+    min-height: 66px;
+    padding: 10px 11px;
+  }
+
+  .v2l-cricket-page .live-score-hero__summary-item > .MuiTypography-root:not(.MuiTypography-caption-root) {
+    font-size: 13px;
+  }
+
+  .v2l-cricket-page .live-score-hero__score {
+    font-size: 48px;
+  }
+
+  .v2l-cricket-page .live-score-player-card {
+    padding: 14px;
+  }
+
+  .v2l-cricket-page .live-score-player-card .MuiAvatar-root {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  .v2l-cricket-page .live-score-player-main-stat {
+    margin-top: 12px;
+  }
+
+  .v2l-cricket-page .live-score-next-bowler {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v2l-cricket-page .live-score-run-btn {
+    min-height: 56px !important;
+  }
+
+  .v2l-cricket-page .live-score-ball-strip {
+    gap: 7px;
+    padding: 11px;
+  }
+
+  .v2l-cricket-page .live-score-ball {
+    min-width: 48px;
+    height: 50px;
+    border-radius: 12px;
+  }
+
+  .v2l-cricket-page .live-score-over-progress {
+    text-align: left;
+  }
+
+  .v2l-cricket-page .live-score-delivery-row > .MuiTypography-caption-root:last-child {
+    display: none;
+  }
+}
+
+.v2l-cricket-page .live-score-key-stats {
+  border: 1px solid #dbe6f3 !important;
+  background: linear-gradient(90deg, #f8fbff, #fff) !important;
+  box-shadow: 0 5px 16px rgba(20,57,95,.045) !important;
+}
+
+.v2l-cricket-page .live-score-key-stats:hover {
+  box-shadow: 0 5px 16px rgba(20,57,95,.045) !important;
+}
+
+.v2l-cricket-page .live-score-key-stats .MuiCardContent-root {
+  padding: 14px 18px !important;
+}
+
+.v2l-cricket-page .live-score-key-stats .MuiTypography-subtitle2 {
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 0 !important;
+  color: #176cb0 !important;
+}
+
+.v2l-cricket-page .live-score-key-stats .MuiStack-root {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Live Score v2 — compact match-centre information architecture
+   Keeps all existing functionality; improves scanability and page length.
+   -------------------------------------------------------------------------- */
+.v2l-cricket-page .live-score-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.v2l-cricket-page .live-score-section-heading .MuiTypography-h5,
+.v2l-cricket-page .live-score-section-heading .MuiTypography-h6 {
+  margin-top: 2px;
+  color: #0f2947;
+  letter-spacing: -.025em;
+}
+
+.v2l-cricket-page .live-score-section-counter {
+  min-width: 88px;
+  padding: 9px 12px;
+  border: 1px solid #d7e5f2;
+  border-radius: 12px;
+  text-align: center;
+  background: linear-gradient(180deg, #f8fbff 0%, #f1f7fd 100%);
+}
+
+.v2l-cricket-page .live-score-section-counter .MuiTypography-caption-root {
+  display: block;
+  color: #7b8fa7;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .11em;
+}
+
+.v2l-cricket-page .live-score-section-counter .MuiTypography-root:not(.MuiTypography-caption-root) {
+  color: #0b5fa9;
+  font-size: 18px;
+  font-weight: 950;
+  line-height: 1.15;
+}
+
+/* Ball history: over cards + compact two-column delivery grid. */
+.v2l-cricket-page .live-score-history-scroll {
+  max-height: 610px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #c6d8e8 transparent;
+}
+
+.v2l-cricket-page .live-score-history-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.v2l-cricket-page .live-score-history-scroll::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #c6d8e8;
+}
+
+.v2l-cricket-page .live-score-over-block {
+  overflow: hidden;
+  border: 1px solid #dde8f3;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.v2l-cricket-page .live-score-over-block + .live-score-over-block {
+  margin-top: 14px;
+}
+
+.v2l-cricket-page .live-score-over-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-bottom: 1px solid #e8eff6;
+  background: linear-gradient(90deg, #f4f9ff 0%, #fbfdff 100%);
+}
+
+.v2l-cricket-page .live-score-over-number {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, #0c4c8c, #138ed7);
+  font-size: 15px;
+  font-weight: 950;
+  box-shadow: 0 5px 12px rgba(18, 112, 181, .18);
+}
+
+.v2l-cricket-page .live-score-over-title {
+  color: #173a5f;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.v2l-cricket-page .live-score-over-stat {
+  min-width: 52px;
+  padding: 5px 8px;
+  border: 1px solid #d9e5f0;
+  border-radius: 10px;
+  text-align: center;
+  background: #fff;
+}
+
+.v2l-cricket-page .live-score-over-stat strong,
+.v2l-cricket-page .live-score-over-stat span {
+  display: block;
+}
+
+.v2l-cricket-page .live-score-over-stat strong {
+  color: #173a5f;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.v2l-cricket-page .live-score-over-stat span {
+  margin-top: 2px;
+  color: #8294aa;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-over-stat.has-wicket {
+  border-color: #fecaca;
+  background: #fff6f6;
+}
+
+.v2l-cricket-page .live-score-over-stat.has-wicket strong {
+  color: #c62525;
+}
+
+.v2l-cricket-page .live-score-over-deliveries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+.v2l-cricket-page .live-score-history-row {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 42px 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #e4ebf3;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .14s ease, background .14s ease, transform .14s ease;
+}
+
+.v2l-cricket-page .live-score-history-row:hover {
+  transform: translateY(-1px);
+  border-color: #bad6ed;
+  background: #fbfdff;
+}
+
+.v2l-cricket-page .live-score-history-row.is-wicket {
+  border-color: #f3c9c9;
+  background: linear-gradient(90deg, #fff7f7, #fff);
+}
+
+.v2l-cricket-page .live-score-history-ballno {
+  color: #46617d;
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.v2l-cricket-page .live-score-history-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  color: #4c6178;
+  background: #e7eef6 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+
+.v2l-cricket-page .live-score-history-copy {
+  min-width: 0;
+}
+
+.v2l-cricket-page .live-score-history-batter {
+  overflow: hidden;
+  color: #183653;
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2l-cricket-page .live-score-history-outcome {
+  margin-top: 2px;
+  color: #0b6aa9;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.v2l-cricket-page .live-score-history-outcome.is-wicket {
+  color: #c42525;
+}
+
+.v2l-cricket-page .live-score-history-bowler {
+  align-items: center;
+  margin-top: 3px;
+  color: #71859b;
+}
+
+.v2l-cricket-page .live-score-history-bowler .MuiAvatar-root {
+  width: 17px !important;
+  height: 17px !important;
+  font-size: 8px !important;
+  box-shadow: none;
+}
+
+.v2l-cricket-page .live-score-history-bowler .MuiTypography-caption-root {
+  overflow: hidden;
+  max-width: 145px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2l-cricket-page .live-score-history-edit {
+  min-width: 58px !important;
+  min-height: 32px !important;
+  padding: 4px 7px !important;
+  border: 1px solid #d5e5f3 !important;
+  color: #0b75be !important;
+  background: #f8fbff !important;
+  font-size: 11px !important;
+}
+
+/* Player status: readable cards instead of nested chips. */
+.v2l-cricket-page .live-score-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.v2l-cricket-page .live-score-status-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #dfe8f1;
+  border-radius: 13px;
+  background: #fbfdff;
+}
+
+.v2l-cricket-page .live-score-status-card .MuiAvatar-root {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 12px !important;
+  font-weight: 900;
+}
+
+.v2l-cricket-page .live-score-status-name {
+  overflow: hidden;
+  color: #183653;
+  font-size: 13px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2l-cricket-page .live-score-status-badge {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #5f7389;
+  background: #eef3f8;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.v2l-cricket-page .live-score-status-card.status-batting {
+  border-color: #a7e1bf;
+  background: #f3fcf7;
+}
+
+.v2l-cricket-page .live-score-status-card.status-batting .live-score-status-badge {
+  color: #0b7338;
+  background: #dff7e8;
+}
+
+.v2l-cricket-page .live-score-status-card.status-out {
+  border-color: #f1cece;
+  background: #fffafa;
+}
+
+.v2l-cricket-page .live-score-status-card.status-out .live-score-status-badge {
+  color: #b42323;
+  background: #fdeaea;
+}
+
+.v2l-cricket-page .live-score-status-card.status-substitute .live-score-status-badge {
+  color: #6941c6;
+  background: #f1eaff;
+}
+
+/* Scorecard: batting and bowling side-by-side on desktop. */
+.v2l-cricket-page .live-score-scorecard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.v2l-cricket-page .live-score-scorecard-section {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e9f2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.v2l-cricket-page .live-score-scorecard-title {
+  margin: 0 !important;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4edf5;
+  color: #46627e !important;
+  background: #f6f9fc;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .1em;
+}
+
+.v2l-cricket-page .live-score-scorecard-section table {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.v2l-cricket-page .live-score-scorecard-section th,
+.v2l-cricket-page .live-score-scorecard-section td {
+  white-space: nowrap;
+}
+
+.v2l-cricket-page .live-score-scorecard-section th {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  background: #fbfdff;
+}
+
+.v2l-cricket-page .live-score-scorecard-section td {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+
+.v2l-cricket-page .live-score-scorecard-section tbody tr:last-child {
+  border-bottom: 0 !important;
+}
+
+.v2l-cricket-page .live-score-scorecard > .MuiCardContent-root > .MuiBox-root:last-child {
+  margin-bottom: 0;
+}
+
+.v2l-cricket-page .live-score-scorecard .live-score-scorecard-grid + .MuiBox-root {
+  margin-top: 14px;
+}
+
+.v2l-cricket-page .live-score-scorecard .live-score-scorecard-grid + .MuiBox-root > .MuiTypography-subtitle2 {
+  margin-bottom: 7px;
+}
+
+@media (max-width: 1050px) {
+  .v2l-cricket-page .live-score-over-deliveries,
+  .v2l-cricket-page .live-score-scorecard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v2l-cricket-page .live-score-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .v2l-cricket-page .live-score-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v2l-cricket-page .live-score-section-counter {
+    width: fit-content;
+    min-width: 82px;
+  }
+
+  .v2l-cricket-page .live-score-over-block__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .v2l-cricket-page .live-score-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v2l-cricket-page .live-score-history-row {
+    grid-template-columns: 38px 34px minmax(0, 1fr);
+  }
+
+  .v2l-cricket-page .live-score-history-avatar {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .v2l-cricket-page .live-score-history-edit {
+    grid-column: 2 / -1;
+    justify-self: end;
+  }
+
+  .v2l-cricket-page .live-score-history-scroll {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}

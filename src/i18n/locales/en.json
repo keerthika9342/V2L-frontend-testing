@@ -1,0 +1,49 @@
+{
+  "common": {
+    "save": "Save", "cancel": "Cancel", "submit": "Submit", "back": "Back",
+    "loading": "Loading...", "noData": "No data found", "required": "This field is required",
+    "search": "Search", "status": "Status", "actions": "Actions", "reason": "Reason"
+  },
+  "nav": {
+    "dashboard": "Dashboard", "tickets": "My Tickets", "profile": "Profile",
+    "notifications": "Notifications", "referrals": "Referrals", "logout": "Logout", "work": "Work & Orgs", "org_approvals": "Org Approvals",
+    "games": "Games", "game_admin": "Game Admin",
+    "esevai": "E-Sevai", "esevai_applications": "My E-Sevai Applications"
+  },
+  "auth": {
+    "login": "Login", "email": "Email", "password": "Password",
+    "confirmPassword": "Confirm Password", "mobile": "Mobile Number",
+    "fullName": "Full Name", "loginBtn": "Sign In", "registerTitle": "Complete Registration",
+    "welcome": "Welcome to V2L"
+  },
+  "dashboard": {
+    "title": "Dashboard", "myTickets": "My Tickets", "openTickets": "Open Tickets",
+    "resolvedTickets": "Resolved", "pendingTickets": "Pending", "myStars": "My Stars",
+    "recentActivity": "Recent Activity"
+  },
+  "tickets": {
+    "title": "Tickets", "raise": "Raise Ticket", "myTickets": "My Tickets",
+    "available": "Available to Resolve", "service": "Service", "description": "Description",
+    "proof": "Attach Proof", "requestToResolve": "Request to Resolve",
+    "submitResolution": "Submit Resolution", "approveResolution": "Approve & Rate",
+    "requestExtension": "Request Extension", "withdraw": "Withdraw",
+    "rating": "Rating (−5 to +5)", "ratingComment": "Comment",
+    "slaDeadline": "SLA Deadline", "overdue": "OVERDUE",
+    "pending_leader": "Pending Review", "pending_member": "Awaiting Member",
+    "in_progress": "In Progress", "pending_approval": "Pending Your Approval",
+    "resolved": "Resolved", "rejected": "Rejected", "withdrawn": "Withdrawn"
+  },
+  "profile": {
+    "title": "My Profile", "referralCode": "My Referral Code", "referralLink": "My Referral Link",
+    "copyLink": "Copy Link", "copied": "Copied!", "myReferrals": "My Referrals",
+    "editProfile": "Edit Profile", "stars": "Total Stars", "ticketsRated": "Tickets Rated"
+  },
+  "referrals": {
+    "title": "Referral Requests", "pending": "Pending", "approved": "Approved",
+    "rejected": "Rejected", "approve": "Approve", "reject": "Reject", "assignRole": "Assign Role"
+  },
+  "notifications": {
+    "title": "Notifications", "markRead": "Mark as read", "markAllRead": "Mark all read",
+    "noNotifications": "You're all caught up!"
+  }
+}

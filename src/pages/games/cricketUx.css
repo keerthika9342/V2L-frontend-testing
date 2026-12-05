@@ -1,0 +1,60 @@
+/* Cricket tournament - plain-language, blue & white UX layer (presentation only).
+   Works together with cricketTheme.css; every rule is scoped to .v2l-ux so nothing else changes. */
+
+.v2l-ux { --ux-blue: #1d4ed8; --ux-blue-2: #2563eb; --ux-navy: #0b1f3a; --ux-soft: #eff6ff; --ux-line: #dbe6f3;
+  --ux-ok: #15803d; font-size: 15px; line-height: 1.5; }
+.v2l-ux { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+.v2l-ux, .v2l-ux * { overflow-wrap: anywhere; }
+.v2l-ux .MuiTabs-root, .v2l-ux .MuiToggleButtonGroup-root { max-width: 100%; }
+.v2l-ux table, .v2l-ux table * { overflow-wrap: normal; }
+
+/* hero banner */
+.v2l-ux-hero { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 130%); box-shadow: 0 14px 34px rgba(29, 78, 216, .28); }
+.v2l-ux-hero .MuiButton-root { min-height: 36px; }
+
+/* "where am I" stepper: Village > Taluk > Revenue Division > District */
+.v2l-ux-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
+.v2l-ux-step { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .85); font-weight: 700; font-size: 13px; }
+.v2l-ux-step .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px;
+  background: rgba(255, 255, 255, .25); }
+.v2l-ux-step.done .dot { background: #22c55e; color: #fff; }
+.v2l-ux-step.now { background: #fff; color: var(--ux-blue); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.v2l-ux-step.now .dot { background: var(--ux-blue); color: #fff; }
+.v2l-ux-arrow { color: rgba(255, 255, 255, .7); font-weight: 800; }
+
+/* standings */
+.v2l-ux-table { box-shadow: 0 6px 18px rgba(15, 40, 74, .06); }
+.v2l-ux-table th { white-space: nowrap; }
+.v2l-ux-table tbody tr:hover { background: #f5f9ff; }
+.v2l-ux-qualified > td:first-child { box-shadow: inset 4px 0 0 #22c55e; }
+.v2l-ux-cutline { text-align: center; padding: 6px 10px !important; font-size: 12px; font-weight: 700; color: var(--ux-blue);
+  background: var(--ux-soft); border-top: 2px dashed #93c5fd; border-bottom: 2px dashed #93c5fd; }
+.v2l-ux-howto { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px;
+  background: var(--ux-soft); border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 14px; }
+.v2l-ux-legend.MuiTypography-root { font-size: 12px; color: #64748b; margin-top: 6px; }
+
+/* tables: keep the team column readable on phones, hide the secondary column */
+@media (max-width: 600px) {
+  .v2l-ux-hide-xs { display: none !important; }
+  .v2l-ux-table td, .v2l-ux-table th { padding: 8px 6px !important; }
+  .v2l-ux-hero h5 { font-size: 20px; }
+  .v2l-ux .MuiTab-root { min-width: 0; padding: 10px 12px; }
+}
+
+/* cards & buttons: bigger touch targets, clear primary action */
+.v2l-ux .MuiButton-contained { background: var(--ux-blue); box-shadow: 0 6px 14px rgba(29, 78, 216, .25); }
+.v2l-ux .MuiButton-contained:hover { background: #1e40af; }
+.v2l-ux .MuiTab-root { font-size: 15px; min-height: 48px; }
+.v2l-ux .Mui-selected.MuiTab-root { color: var(--ux-blue); }
+.v2l-ux .MuiTabs-indicator { background: var(--ux-blue); height: 3px; border-radius: 3px; }
+.v2l-ux .MuiChip-root { font-weight: 600; }
+
+/* structure & journey cards */
+.v2l-ux-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .v2l-ux-flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .v2l-ux-flow { grid-template-columns: 1fr; } }
+.v2l-ux-flow-card { border-radius: 14px; padding: 12px 14px; border: 1px solid rgba(0, 0, 0, .05); position: relative; }
+.v2l-ux-flow-card .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ux-blue);
+  color: #fff; font-weight: 800; font-size: 12px; margin-right: 8px; }
+.v2l-ux-flow-card .up { margin-top: 6px; font-weight: 700; font-size: 13px; color: var(--ux-blue); }
