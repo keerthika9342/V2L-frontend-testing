@@ -61,6 +61,9 @@ export const MatchScorecard: React.FC<{ match: MatchItem }> = ({ match: initial 
           {isLive && '● LIVE · '}{resultLine}
         </Typography>
       )}
+      {cr.toss_text && (
+        <Typography variant="body2" sx={{ color: '#92400e', fontWeight: 700, mb: 1 }}>🪙 {cr.toss_text}</Typography>
+      )}
       {isLive && cr.target != null && activeKey === '2' && (
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           Target {cr.target} · need {inn.required_runs ?? 0}{inn.balls_remaining != null ? ` from ${inn.balls_remaining} balls` : ''}

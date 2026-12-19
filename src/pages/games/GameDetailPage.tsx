@@ -435,6 +435,9 @@ function GenericGameDetailPage() {
                                 {nameFor(m.cricket.innings[k].batting_team)} {m.cricket.innings[k].score_string}
                               </Typography>
                             ))}
+                            {m.cricket.toss_text && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }} noWrap>🪙 {m.cricket.toss_text}</Typography>
+                            )}
                           </>
                         ) : (
                           <Typography variant="body2" sx={{ fontWeight: 700 }}>{m.team_a_name} vs {m.team_b_name}</Typography>

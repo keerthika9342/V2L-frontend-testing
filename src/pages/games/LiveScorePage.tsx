@@ -95,7 +95,10 @@ export function LiveScorePage() {
   const [scoreB, setScoreB] = useState('')
 
   // "Start scoring" / "start 2nd innings" form fields.
-  const [battingTeam, setBattingTeam] = useState<number | ''>('')
+  // Toss: who won it and what they chose. The batting side is *derived* from
+  // these two (see battingTeam below) — the scorer never picks it directly.
+  const [tossWinner, setTossWinner] = useState<number | ''>('')
+  const [tossDecision, setTossDecision] = useState<'bat' | 'bowl' | ''>('')
   const [striker, setStriker] = useState<number | ''>('')
   const [nonStriker, setNonStriker] = useState<number | ''>('')
   const [bowler, setBowler] = useState<number | ''>('')
@@ -278,6 +281,17 @@ export function LiveScorePage() {
     : currentInnings?.bowler_id
   const bowlerMember = memberFor(currentInnings?.bowling_team, displayedBowlerId, currentInnings?.bowler)
   const displayedBowlerName = bowlerMember?.user_name || currentInnings?.bowler
+  // Toss winner + "bat" => winner bats first; "bowl" => the other team bats first.
+  const otherTeam = (teamId: number) => (teamId === match.team_a ? match.team_b : match.team_a)
+  const battingTeam: number | '' = tossWinner === '' || !tossDecision
+    ? ''
+    : tossDecision === 'bat' ? tossWinner : otherTeam(tossWinner)
+  const changeToss = (winner: number | '', decision: 'bat' | 'bowl' | '') => {
+    // The opening lineup belongs to whichever team ends up batting/bowling,
+    // so any change to the toss clears it to avoid a stale cross-team pick.
+    setTossWinner(winner); setTossDecision(decision)
+    setStriker(''); setNonStriker(''); setBowler('')
+  }
   const selectedStrikerMember = memberFor(battingTeam || undefined, striker === '' ? undefined : Number(striker))
   const selectedNonStrikerMember = memberFor(battingTeam || undefined, nonStriker === '' ? undefined : Number(nonStriker))
   const selectedBowlerTeam = battingTeam ? (battingTeam === match.team_a ? match.team_b : match.team_a) : undefined
@@ -350,8 +364,16 @@ export function LiveScorePage() {
   }
 
   const startScoring = () => {
+    if (tossWinner === '') {
+      toast.error('Select which team won the toss.')
+      return
+    }
+    if (!tossDecision) {
+      toast.error('Select whether the toss winner chose to bat or bowl.')
+      return
+    }
     if (!battingTeam || striker === '' || nonStriker === '' || bowler === '') {
-      toast.error('Select the batting team, striker, non-striker, and bowler.')
+      toast.error('Select the striker, non-striker, and bowler.')
       return
     }
     if (!maxOvers || maxOvers < 1 || maxOvers > 100) {
@@ -363,7 +385,8 @@ export function LiveScorePage() {
       return
     }
     runAction(() => initCricketScoring(match.id, {
-      batting_team: Number(battingTeam),
+      toss_winner: Number(tossWinner),
+      toss_decision: tossDecision,
       striker_id: Number(striker),
       striker: selectedStrikerMember?.user_name,
       non_striker_id: Number(nonStriker),
@@ -372,7 +395,7 @@ export function LiveScorePage() {
       bowler: selectedBowlerMember?.user_name,
       max_overs: Number(maxOvers),
       tournament_level: tournamentLevel,
-    }), 'Scoring started.').then(ok => { if (ok) { setStriker(''); setNonStriker(''); setBowler('') } })
+    }), 'Scoring started.').then(ok => { if (ok) { setStriker(''); setNonStriker(''); setBowler(''); setTossWinner(''); setTossDecision('') } })
   }
 
   const hitBall = (event: BallEvent) => {
@@ -549,6 +572,12 @@ export function LiveScorePage() {
             : undefined}
         />
 
+        {cricketActive && match.cricket?.toss_text && (
+          <Typography variant="body2" sx={{ textAlign: 'center', fontWeight: 700, color: '#92400e', mb: 2 }}>
+            🪙 {match.cricket.toss_text}
+          </Typography>
+        )}
+
         {/* MATCH COMPLETED — both final scores, winner, result. */}
         {match.cricket?.result_text && (
           <Card sx={{ borderRadius: 3, border: '1px solid #bbf7d0', bgcolor: '#f0fdf4', mb: 3 }}>
@@ -609,7 +638,7 @@ export function LiveScorePage() {
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>Match Setup</Typography>
               </Stack>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2, mt: -1 }}>
-                Choose the level and overs, pick which team bats first, then the two opening batters and the first bowler. Press Start 1st Innings when ready.
+                Record the toss first (who won it and whether they chose to bat or bowl), then the two opening batters and the first bowler. Press Start 1st Innings when ready.
               </Typography>
               <Stack spacing={2}>
                 <Box sx={{ p: 2, borderRadius: 2, bgcolor: '#f8fafc', border: '1px solid #e2e8f0' }}>
@@ -635,10 +664,35 @@ export function LiveScorePage() {
                     />
                   </Grid>
                 </Grid>
-                <TextField select label="Batting Team (opens the innings)" value={battingTeam} onChange={e => setBattingTeam(Number(e.target.value))}>
-                  <MenuItem value={match.team_a}>{match.team_a_name}</MenuItem>
-                  <MenuItem value={match.team_b}>{match.team_b_name}</MenuItem>
-                </TextField>
+                {/* Step 1 — the toss. Decides who bats first. */}
+                <Box sx={{ p: 2, borderRadius: 2, border: '1px solid #e2e8f0', bgcolor: '#fffbeb' }}>
+                  <Typography sx={{ fontWeight: 800, mb: 1.5 }}>🪙 Toss</Typography>
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField
+                        select fullWidth label="Toss won by" value={tossWinner}
+                        onChange={e => changeToss(Number(e.target.value), tossDecision)}
+                      >
+                        <MenuItem value={match.team_a}>{match.team_a_name}</MenuItem>
+                        <MenuItem value={match.team_b}>{match.team_b_name}</MenuItem>
+                      </TextField>
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField
+                        select fullWidth label="Elected to" value={tossDecision} disabled={tossWinner === ''}
+                        onChange={e => changeToss(tossWinner, e.target.value as 'bat' | 'bowl')}
+                      >
+                        <MenuItem value="bat">Bat first</MenuItem>
+                        <MenuItem value="bowl">Bowl first</MenuItem>
+                      </TextField>
+                    </Grid>
+                  </Grid>
+                  {battingTeam !== '' && tossWinner !== '' && (
+                    <Typography variant="body2" sx={{ mt: 1.5, fontWeight: 700, color: '#92400e' }}>
+                      {teamName(Number(tossWinner))} won the toss and elected to {tossDecision}. {teamName(Number(battingTeam))} bat first.
+                    </Typography>
+                  )}
+                </Box>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <TextField select fullWidth label="Striker" value={striker} onChange={e => setStriker(Number(e.target.value))} disabled={!battingTeam}>

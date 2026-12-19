@@ -434,8 +434,14 @@ export interface InningsSummary {
   partnership: { runs: number; balls: number }
 }
 
+export type TossDecision = 'bat' | 'bowl'
+export interface TossInfo { winner_team: number; decision: TossDecision; batting_first_team: number }
+
 export interface CricketSummary {
   active: boolean
+  // Recorded when scoring starts; null on older matches that predate the toss step.
+  toss?: TossInfo | null
+  toss_text?: string | null
   current_innings?: 1 | 2
   target?: number | null
   winner_team?: number | null
@@ -460,7 +466,7 @@ export const completeMatch = (id: number, data?: { team_a_score?: number | null;
   api.post(`/events/matches/${id}/complete/`, data ?? {}).then(r => unwrapObject<MatchItem>(r.data))
 
 // ── Ball-by-ball cricket scoring ────────────────────────────────────────
-export const initCricketScoring = (id: number, data: { batting_team: number; striker_id: number; striker?: string; non_striker_id: number; non_striker?: string; bowler_id: number; bowler?: string; max_overs: number; tournament_level: string }) =>
+export const initCricketScoring = (id: number, data: { toss_winner: number; toss_decision: TossDecision; striker_id: number; striker?: string; non_striker_id: number; non_striker?: string; bowler_id: number; bowler?: string; max_overs: number; tournament_level: string }) =>
   api.post(`/events/matches/${id}/cricket/init/`, data).then(r => unwrapObject<MatchItem>(r.data))
 export const scoreBall = (id: number, data: { event: BallEvent; striker_id?: number; striker?: string; bowler_id?: number; bowler?: string; out_batsman_id?: number; out_batsman?: string; wicket_type?: string; new_batsman_id?: number; new_batsman?: string }) =>
   api.post(`/events/matches/${id}/cricket/ball/`, data).then(r => unwrapObject<MatchItem>(r.data))
