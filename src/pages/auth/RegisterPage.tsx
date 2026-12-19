@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import api from '../../api/axios'
 import { isRegistrationEmail } from '../../utils/registrationEmail'
+
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
@@ -43,6 +44,15 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
 import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
+
+const isValidIndianMobile = (value: string) => /^[6-9][0-9]{9}$/.test(value) && value.length === 10
+const mobileDraftError = (value: string): string => {
+  if (/[^0-9]/.test(value)) return 'Use digits only (0–9).'
+  if (value.length > 10) return 'Only 10 digits are allowed.'
+  if (value && !/^[6-9]/.test(value)) return 'Mobile number must start with 6, 7, 8 or 9.'
+  return ''
+}
+const mobileFormatError = 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.'
 
 interface StyledDatePickerProps {
   value: Date | string | null;
@@ -204,7 +214,8 @@ export const RegisterPage: React.FC = () => {
   const [showCpw, setShowCpw]       = useState(false)
   const [dob, setDob] = useState<Date | null>(null)
 
-  const { register, handleSubmit, formState: { isSubmitting, errors }, setValue } = useForm()
+  const rejectedMobileInput = useRef('')
+  const { register, control, trigger, handleSubmit, formState: { isSubmitting }, setValue } = useForm()
 
   const isAdminReferrer = referrerInfo?.referrer_role === 'admin' || referrerInfo?.referrer_role === 'super_admin'
 
@@ -479,11 +490,17 @@ export const RegisterPage: React.FC = () => {
 
               <Box>
                 <FieldLabel text={t('auth.email', 'Email')} />
-                <TextField fullWidth size="small" type="email" placeholder="you@email.com"
-                  {...register('email', { required: 'Email is required', validate: value => isRegistrationEmail(String(value ?? '')) || 'Enter a valid email address' })} required
-                  error={!!errors.email} helperText={typeof errors.email?.message === 'string' ? errors.email.message : undefined}
-                  slotProps={{ input: { startAdornment: <InputAdornment position="start"><EmailIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
-                  sx={fieldSx} />
+                <Controller name="email" control={control} defaultValue=""
+                  rules={{ required: 'Email is required', validate: value => isRegistrationEmail(String(value ?? '')) || 'Enter a valid email address' }}
+                  render={({ field, fieldState }) => (
+                    <TextField fullWidth size="small" type="email" placeholder="you@email.com" required
+                      name={field.name} value={field.value ?? ''} inputRef={field.ref}
+                      onChange={e => { field.onChange(e.target.value); void trigger('email') }}
+                      onBlur={() => { field.onBlur(); void trigger('email') }}
+                      error={!!fieldState.error} helperText={fieldState.error?.message}
+                      slotProps={{ input: { startAdornment: <InputAdornment position="start"><EmailIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
+                      sx={fieldSx} />
+                  )} />
               </Box>
 
               <Box>
@@ -537,11 +554,26 @@ export const RegisterPage: React.FC = () => {
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
               <Box>
                 <FieldLabel text={t('auth.mobile', 'Mobile')} />
-                <TextField fullWidth size="small" type="tel" placeholder="9876543210"
-                  {...register('mobile', { required: 'Mobile number is required', validate: value => (typeof value === 'string' && value.length === 10 && /^[6-9][0-9]{9}$/.test(value)) || 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.' })} required
-                  error={!!errors.mobile} helperText={typeof errors.mobile?.message === 'string' ? errors.mobile.message : undefined}
-                  slotProps={{ htmlInput: { inputMode: 'numeric' }, input: { startAdornment: <InputAdornment position="start"><PhoneIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
-                  sx={fieldSx} />
+                <Controller name="mobile" control={control} defaultValue=""
+                  rules={{ validate: value => rejectedMobileInput.current
+                    ? `${rejectedMobileInput.current} Edit the number to continue.`
+                    : isValidIndianMobile(String(value ?? '')) || mobileFormatError }}
+                  render={({ field, fieldState }) => (
+                    <TextField fullWidth size="small" type="tel" placeholder="9876543210" required
+                      name={field.name} value={field.value ?? ''} inputRef={field.ref}
+                      onChange={e => {
+                        const value = e.target.value
+                        const rejected = mobileDraftError(value)
+                        rejectedMobileInput.current = rejected
+                        // Reject the whole invalid edit/paste; do not silently shorten a number.
+                        if (!rejected) field.onChange(value)
+                        void trigger('mobile')
+                      }}
+                      onBlur={() => { field.onBlur(); void trigger('mobile') }}
+                      error={!!fieldState.error} helperText={fieldState.error?.message}
+                      slotProps={{ htmlInput: { inputMode: 'numeric' }, input: { startAdornment: <InputAdornment position="start"><PhoneIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
+                      sx={fieldSx} />
+                  )} />
               </Box>
 
               <Box>
