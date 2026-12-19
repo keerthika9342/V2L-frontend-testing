@@ -1,10 +1,9 @@
-import api from './axios'
+import api, { loginSession, logoutSession } from './axios'
 
 export const authApi = {
-  login: (email: string, password: string) =>
-    api.get('/auth/csrf/').then(() => api.post('/auth/login/', { email, password })),
+  login: loginSession,
 
-  logout: () => api.post('/auth/logout/'),
+  logout: logoutSession,
 
   getProfile: () => api.get('/auth/profile/'),
 

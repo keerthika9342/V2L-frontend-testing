@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import api from '../../api/axios'
+import { isRegistrationEmail } from '../../utils/registrationEmail'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
@@ -203,7 +204,7 @@ export const RegisterPage: React.FC = () => {
   const [showCpw, setShowCpw]       = useState(false)
   const [dob, setDob] = useState<Date | null>(null)
 
-  const { register, handleSubmit, formState: { isSubmitting }, setValue } = useForm()
+  const { register, handleSubmit, formState: { isSubmitting, errors }, setValue } = useForm()
 
   const isAdminReferrer = referrerInfo?.referrer_role === 'admin' || referrerInfo?.referrer_role === 'super_admin'
 
@@ -231,7 +232,7 @@ export const RegisterPage: React.FC = () => {
 
       
       const textFields = ['full_name','email','mobile','password','confirm_password','age','gender','blood_group','street','address','primary_contact']
-      textFields.forEach(k => { if (data[k]) formData.append(k, data[k]) })
+      textFields.forEach(k => { if (data[k]) formData.append(k, k === 'email' ? String(data[k]).trim() : data[k]) })
 
       
       if (data.dob) {
@@ -479,7 +480,8 @@ export const RegisterPage: React.FC = () => {
               <Box>
                 <FieldLabel text={t('auth.email', 'Email')} />
                 <TextField fullWidth size="small" type="email" placeholder="you@email.com"
-                  {...register('email')} required
+                  {...register('email', { required: 'Email is required', validate: value => isRegistrationEmail(String(value ?? '')) || 'Enter a valid email address' })} required
+                  error={!!errors.email} helperText={typeof errors.email?.message === 'string' ? errors.email.message : undefined}
                   slotProps={{ input: { startAdornment: <InputAdornment position="start"><EmailIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
                   sx={fieldSx} />
               </Box>

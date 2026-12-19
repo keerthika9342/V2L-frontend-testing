@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -64,6 +65,7 @@ type FormData = z.infer<typeof schema>;
 export const LoginPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate     = useNavigate();
+  const queryClient = useQueryClient();
   const setAuth      = useAuthStore(s => s.setAuth);
   const [showPw, setShowPw] = useState(false);
 
@@ -103,13 +105,14 @@ export const LoginPage: React.FC = () => {
         return;
       }
 
+      queryClient.clear();
       setAuth(user);
 
       // Replaces the login page in browser history
       navigate('/app/dashboard', { replace: true });
     } catch (err: any) {
       toast.error(
-        err.response?.data?.detail || t('auth.invalidCredentials')
+        err.response?.data?.detail || (!err.response || err.response.status >= 500 ? 'Unable to reach the server. Please try again.' : t('auth.invalidCredentials'))
       );
     }
   };

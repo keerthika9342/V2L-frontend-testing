@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../store/authStore';
 import { authApi } from '../../api/auth';
 import { notificationsApi } from '../../api/notifications';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 import MicIcon from '@mui/icons-material/Mic';
 import WorkIcon from '@mui/icons-material/Work'
 import ApartmentIcon from '@mui/icons-material/Apartment'
@@ -87,6 +88,7 @@ export const UserLayout: React.FC = () => {
   
   const { user, clearAuth } = useAuthStore();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const location = useLocation();
   
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -127,7 +129,8 @@ export const UserLayout: React.FC = () => {
   const { data: unreadData } = useQuery({
     queryKey: ['unread-count'],
     queryFn: () => notificationsApi.unreadCount().then(r => r.data),
-    refetchInterval: 30000,
+    enabled: !isLoggingOut && !!user,
+    refetchInterval: isLoggingOut ? false : 30000,
   });
 
   const navItems = allNavItems.filter(item => item.roles.includes(user?.role ?? ''));
@@ -161,12 +164,15 @@ export const UserLayout: React.FC = () => {
     setIsLoggingOut(true);
 
     try {
-      await authApi.logout().catch(() => undefined);
-    } finally {
+      await authApi.logout();
+      queryClient.clear();
       clearAuth();
       setLogoutDialogOpen(false);
-      setIsLoggingOut(false);
       navigate('/login', { replace: true });
+    } catch {
+      toast.error('Logout could not be confirmed. Please try again.');
+    } finally {
+      setIsLoggingOut(false);
     }
   };
 
