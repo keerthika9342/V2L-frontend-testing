@@ -537,9 +537,10 @@ export const RegisterPage: React.FC = () => {
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
               <Box>
                 <FieldLabel text={t('auth.mobile', 'Mobile')} />
-                <TextField fullWidth size="small" placeholder="+91 98765 43210"
-                  {...register('mobile')} required
-                  slotProps={{ input: { startAdornment: <InputAdornment position="start"><PhoneIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
+                <TextField fullWidth size="small" type="tel" placeholder="9876543210"
+                  {...register('mobile', { required: 'Mobile number is required', validate: value => (typeof value === 'string' && value.length === 10 && /^[6-9][0-9]{9}$/.test(value)) || 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.' })} required
+                  error={!!errors.mobile} helperText={typeof errors.mobile?.message === 'string' ? errors.mobile.message : undefined}
+                  slotProps={{ htmlInput: { inputMode: 'numeric' }, input: { startAdornment: <InputAdornment position="start"><PhoneIcon sx={{ fontSize: 16, color: C.text4 }} /></InputAdornment> } }}
                   sx={fieldSx} />
               </Box>
 
