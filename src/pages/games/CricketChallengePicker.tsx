@@ -70,6 +70,11 @@ export function CricketChallengePicker({ team, event, preselectedSeriesId, prese
       getLadderChallenges(sid).catch(() => [] as LadderChallenge[]),
     ])
     setData(entry)
+    if (entry.entry?.promoted && entry.entry.promoted_to_series) {
+      const next = await getTeamLadderTournaments(team.id)
+      setTournaments(next)
+      setSeriesId(entry.entry.promoted_to_series)
+    }
     setChallenges(list.filter(c => c.challenger_team === team.id || c.opponent_team === team.id))
   }, [team.id])
 
@@ -117,7 +122,7 @@ export function CricketChallengePicker({ team, event, preselectedSeriesId, prese
   }
 
   const joined = (tournaments ?? []).filter(t => t.state === 'joined')
-  const waiting = (tournaments ?? []).filter(t => t.state !== 'joined')
+  const waiting = (tournaments ?? []).filter(t => t.state === 'pending' || t.state === 'rejected')
   const current = joined.find(t => t.series === seriesId) ?? null
   // never offer the team's own card, whatever the server sends
   const opponents = (data?.opponents ?? []).filter(o => o.team !== team.id)

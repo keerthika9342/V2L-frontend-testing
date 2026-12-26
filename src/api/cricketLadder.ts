@@ -68,6 +68,8 @@ export interface LadderRow {
   nrr: number
   top_four: boolean
   state_qualified: boolean
+  promoted?: boolean
+  promoted_to_series?: number | null
   tickets: TicketInfo
   village: string
   taluk: string
@@ -150,7 +152,7 @@ export interface LadderStandings {
     target_points: number
     teams_count: number
     total_pools?: number
-    pools: Array<{ series?: number; location_id: number | null; location_name: string; size: number; teams: LadderRow[]; closed?: boolean; series_name?: string; is_final?: boolean; qualification_count?: number; next_series_name?: string | null; next_level_display?: string | null }>
+    pools: Array<{ series?: number; location_id: number | null; location_name: string; size: number; promoted_count?: number; teams: LadderRow[]; closed?: boolean; series_name?: string; is_final?: boolean; qualification_count?: number; next_series_name?: string | null; next_level_display?: string | null }>
   }>
 }
 
@@ -201,7 +203,7 @@ export const getLadderSeries = (eventId: number) =>
 export interface TeamLadderTournament {
   series: number
   name: string
-  state: 'joined' | 'pending' | 'rejected'
+  state: 'joined' | 'pending' | 'rejected' | 'promoted'
   finalized: boolean
   level: LadderLevel | ''
   level_display: string

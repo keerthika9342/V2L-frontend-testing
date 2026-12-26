@@ -4,7 +4,7 @@ import './cricketUx.css'
 import { getTournamentStructure, type StructureSeries, type TournamentStructure } from '../../api/cricketLadder'
 
 // District -> Revenue Divisions -> Taluks -> Villages, and the Village -> Taluk -> Revenue Division -> District
-// qualification flow (Top 4 at every level) with the live state of each tournament, straight from Django.
+// qualification flow (cumulative points at every level) with the live state of each tournament, straight from Django.
 
 const Row: React.FC<{ children: React.ReactNode; sx?: object }> = ({ children, sx }) =>
   <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1, ...sx }}>{children}</Box>
@@ -17,7 +17,7 @@ const Pill: React.FC<{ s: StructureSeries | null; label: string; onOpen: (id: nu
     <Box sx={{ flex: 1, minWidth: 210 }}>
       <Chip size="small" clickable onClick={() => onOpen(s.id)} color={s.closed ? 'success' : s.status === 'running' ? 'info' : 'default'}
         label={`${label} · ${s.teams} teams · ${s.matches_played}/${s.matches_total} matches · ${s.closed ? (s.level === 'district' ? 'Champion crowned' : 'Closed') : s.status_display}`} />
-      {s.closed && s.qualified.length > 0 && (
+      {s.qualified.length > 0 && (
         <Typography variant="caption" sx={{ display: 'block', mt: 0.25, color: '#15803d' }}>
           {s.level === 'district' ? '🏆 ' : '➜ '}{s.qualified.map(q => `${q.rank}. ${q.team_name}`).join(' · ')}
         </Typography>

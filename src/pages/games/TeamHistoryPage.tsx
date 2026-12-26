@@ -75,7 +75,7 @@ const Stage: React.FC<{ j: TeamJourneyRow; me: string; last: boolean; onOpen: (i
               <Row sx={{ mt: 1 }}>
                 <Chip size="small" variant={j.entry_type === 'direct' ? 'filled' : 'outlined'} color={j.entry_type === 'direct' ? 'secondary' : 'primary'} label={j.entry_display} />
                 {j.entered_from && <Typography variant="caption" color="text.secondary">
-                  Finished #{j.entered_from.rank} in {j.entered_from.series_name} · {fmtDate(j.entered_from.qualified_at)}</Typography>}
+                  Promoted from rank #{j.entered_from.rank} in {j.entered_from.series_name} · {fmtDate(j.entered_from.qualified_at)}</Typography>}
                 {j.entry_type === 'direct' && <Typography variant="caption" color="text.secondary">
                   {j.registration ? `Registration ${j.registration.status} · ${fmtDate(j.registration.submitted_at)}` : 'No qualification from a lower level'}</Typography>}
               </Row>
@@ -84,9 +84,9 @@ const Stage: React.FC<{ j: TeamJourneyRow; me: string; last: boolean; onOpen: (i
                 {j.highest_score ? ` · high ${j.highest_score.score}` : ''}
               </Typography>
               {j.qualified_to && <Typography variant="body2" sx={{ mt: 0.5, color: '#15803d', fontWeight: 600 }}>
-                ➜ Qualified for {j.qualified_to.series_name} (finished #{j.qualified_to.rank}){j.qualified_to.qualified_at ? ` · ${fmtDate(j.qualified_to.qualified_at)}` : ''}</Typography>}
+                ➜ Qualified for {j.qualified_to.series_name} (rank #{j.qualified_to.rank} at promotion){j.qualified_to.qualified_at ? ` · ${fmtDate(j.qualified_to.qualified_at)}` : ''}</Typography>}
               {!j.qualified_to && j.status === 'finished' && <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>Did not qualify for the next level.</Typography>}
-              {j.in_qualifying_position && <Typography variant="body2" color="info.main" sx={{ mt: 0.5 }}>Currently in a qualifying position - moves up when the admin finalizes this level.</Typography>}
+              {j.in_qualifying_position && <Typography variant="body2" color="info.main" sx={{ mt: 0.5 }}>Currently leading the District Championship.</Typography>}
               {!!j.matches?.length && (
                 <>
                   <Button size="small" onClick={() => setOpen(o => !o)} sx={{ textTransform: 'none', mt: 0.5, px: 0 }}>{open ? 'Hide' : 'Show'} {j.matches.length} matches</Button>

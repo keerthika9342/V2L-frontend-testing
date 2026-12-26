@@ -245,7 +245,7 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
             {series?.hierarchy_level
               ? (series.hierarchy_level === 'district'
                   ? `${series.hierarchy_level_display} · ${series.place_name} — the team at the top of the table is the District Champion`
-                  : `${series.hierarchy_level_display} · ${series.place_name} — the best ${series.qualification_count ?? 4} teams move up to the next round`)
+                  : `${series.hierarchy_level_display} · ${series.place_name} — teams move up when they reach the points target`)
               : 'Village → Taluk → Revenue Division → District → Zone → Tamil Nadu — the State top four win'}
           </Typography>
         </Box>
@@ -344,7 +344,7 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
   }
 
   // ── my team card ────────────────────────────────────────────────────
-  const progress = entry && entry.level !== 'state' && entry.target > 0 ? Math.min(100, Math.round((entry.points / entry.target) * 100)) : 100
+  const progress = entry && !(isLevel && entry.level === 'district') && entry.level !== 'state' && entry.target > 0 ? Math.min(100, Math.round((entry.points / entry.target) * 100)) : 100
   const myCard = !myTeam ? (
     <Alert severity="info" action={<Button size="small" variant="contained" onClick={() => navigate(`/app/games/${event.id}/create-team`)}>Create team</Button>}>
       Create or join a team to play. A team is placed on the ladder by its leader's village.
@@ -398,7 +398,7 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
           {isLevel && <LocationBlock loc={entry.location} teamName={myTeam.name} />}
           <Stack direction="row" spacing={1} sx={{ mt: 0.5, flexWrap: 'wrap', rowGap: 0.5 }}>
             <Chip size="small" color="primary" label={`${entry.level_display}${series?.hierarchy_level ? ` · ${series.place_name}` : entry.location_name ? ` · ${entry.location_name}` : ''}`} />
-            <Chip size="small" color={entry.top_four ? 'success' : 'default'} label={`Rank ${entry.rank} of ${entry.pool_size}${entry.top_four ? ` · Top ${topN}` : ''}`} />
+            <Chip size="small" color={entry.top_four ? 'success' : 'default'} label={entry.promoted ? 'Promoted' : `Rank ${entry.rank} of ${entry.pool_size}${entry.top_four ? ` · Top ${topN}` : ''}`} />
             <Chip size="small" icon={<ConfirmationNumberOutlinedIcon />} variant="outlined"
               label={entry.tickets.unlimited ? `Tickets: unlimited (${entry.tickets.used} used)` : `Tickets left: ${entry.tickets.remaining}/${entry.tickets.limit}`} />
           </Stack>
@@ -411,18 +411,19 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
         <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
           <Typography variant="body2" sx={{ fontWeight: 700 }}>{entry.points} points</Typography>
           <Typography variant="body2" color="text.secondary">
-            {entry.level === 'state' ? 'At the final level — climb into the top four' : `${entry.points_to_target} to reach ${entry.next_level_display}`}
+            {entry.promoted ? 'Qualified for the next level' : isLevel && entry.level === 'district' ? 'Final level — District Championship' : entry.level === 'state' ? 'At the final level — climb into the top four' : `${entry.points_to_target} to reach ${entry.next_level_display}`}
           </Typography>
         </Stack>
         <LinearProgress variant="determinate" value={progress} sx={{ height: 10, borderRadius: 5, mt: 0.5 }} />
       </Box>
+      {entry.promoted && <Alert severity="success" sx={{ mt: 2 }} action={entry.promoted_to_series ? <Button color="inherit" size="small" onClick={() => { setPickedId(entry.promoted_to_series!); setTab('play') }}>Open next level</Button> : undefined}>Your team has moved up. Your points and match history are retained.</Alert>}
       {entry.waiting_for_zone && <Alert severity="warning" sx={{ mt: 2 }}>Your district has no zone (North/South/East/West) yet. You will move up as soon as the admin assigns one.</Alert>}
       {entry.has_unplayed_match && <Alert severity="info" sx={{ mt: 2 }}>You have a match waiting to be played — finish it before challenging again.</Alert>}
     </Panel>
   )
 
   // ── tabs ────────────────────────────────────────────────────────────
-  const playTab = !entry ? <Empty text="Join the ladder to see who you can challenge." /> : (
+  const playTab = entry?.promoted ? <Empty text="Your team has moved up. Open your next tournament to challenge teams." /> : !entry ? <Empty text="Join the ladder to see who you can challenge." /> : (
     <Stack spacing={1.5}>
       <Alert severity="info" icon={false} sx={{ fontSize: 13 }}>
         Top {topN} teams challenge each other free. A team outside the top {topN} needs a <b>ticket</b> to challenge a top-{topN} team —
@@ -536,7 +537,7 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
       {areaSeries && (
         <Box className="v2l-ux-howto">
           <b>How to read this</b>
-          <span>Every team plays every other team in its group. Winning earns points. When all matches are played, the <b>Top {series.qualification_count ?? 4}</b> teams move up to the next round automatically.</span>
+          <span>Teams move up immediately at <b>10, 20 and 30 cumulative points</b>. The active Top 4 is used for direct battle tickets, not qualification.</span>
         </Box>
       )}
       <ToggleButtonGroup size="small" exclusive value={level} onChange={(_, v) => v && setLevel(v)} sx={{ flexWrap: 'wrap' }}>
@@ -547,13 +548,13 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
         : standings.levels[0].pools.map(p => (
           <Box key={String(p.location_id)}>
             <Typography sx={{ fontWeight: 800, mb: 0.5 }}>{p.location_name}
-              <Typography component="span" variant="caption" color="text.secondary"> · {p.size} team{p.size === 1 ? '' : 's'} · {standings.levels[0].level === 'state' ? 'finish line' : `target ${standings.levels[0].target_points} pts`}</Typography>
+              <Typography component="span" variant="caption" color="text.secondary"> · {p.size} team{p.size === 1 ? '' : 's'} · {p.is_final || standings.levels[0].level === 'state' ? 'finish line' : `target ${standings.levels[0].target_points} pts`}</Typography>
             </Typography>
             {areaSeries && (
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.75 }}>
                 {p.is_final
                   ? 'The team at the top of this table is the District Champion'
-                  : `Top ${p.qualification_count ?? 4} teams qualify → ${p.next_series_name ?? p.next_level_display ?? 'next level'}${p.closed ? ' (finalized)' : ' — moves up automatically once every match is played'}`}
+                  : `${standings.levels[0].target_points} points → ${p.next_series_name ?? p.next_level_display ?? 'next level'} · ${p.promoted_count ?? 0} promoted${p.closed ? ' (closed)' : ''}`}
               </Typography>
             )}
             {areaSeries && p.is_final && p.closed && p.teams[0] && (
@@ -563,8 +564,7 @@ export function CricketLadderHub({ event, myTeam, isTeamLeader, reload }: Props)
               </Alert>
             )}
             <StandingsTable rows={p.teams} topN={standings.top_four_size} highlightTeam={myTeam?.id}
-              cutoff={areaSeries && !p.is_final ? (p.qualification_count ?? 4) : undefined}
-              qualifyLabel={areaSeries ? (p.is_final ? (p.closed ? 'Champion' : 'Leading') : p.closed ? 'Qualified' : 'Qualifying spot') : undefined} />
+              cutoff={undefined} />
             {areaSeries && <Typography className="v2l-ux-legend">Won = a team earns points for every win · Run rate only separates teams that have the same points.</Typography>}
             {areaSeries && p.series != null && <PoolBestPlayers seriesId={series.id} pool={p.series} />}
           </Box>
